@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Ativar GitHub Pages - Cardápio Espetinho Marquinhos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --preto: #000000;
+            --vermelho: #D32F2F;
+            --amarelo: #FFD600;
+            --branco: #FFFFFF;
+            --cinza-escuro: #212121;
+            --verde: #4CAF50;
+            --azul: #2196F3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--preto);
+            color: var(--branco);
+            padding: 20px;
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23212121" width="100" height="100"/><path fill="%23D32F2F" opacity="0.2" d="M0 0L100 100M100 0L0 100"/></svg>');
+            background-size: 300px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--amarelo);
+        }
+        
+        h1 {
+            color: var(--vermelho);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            color: var(--amarelo);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header-border {
+            height: 3px;
+            background: linear-gradient(90deg, var(--vermelho), var(--amarelo), var(--vermelho));
+            margin: 10px auto;
+            width: 80%;
+            border-radius: 3px;
+        }
+        
+        .step {
+            background-color: var(--cinza-escuro);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid var(--amarelo);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .step-number {
+            background-color: var(--vermelho);
+            color: var(--branco);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .step-title {
+            color: var(--amarelo);
+            font-size: 1.5rem;
+        }
+        
+        .step-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .step-text {
+            line-height: 1.6;
+        }
+        
+        .step-text ol {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        .step-text li {
+            margin-bottom: 10px;
+        }
+        
+        .step-image {
+            background-color: var(--preto);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--vermelho);
+        }
+        
+        .step-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #333, #555);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-style: italic;
+        }
+        
+        .code-block {
+            background-color: var(--preto);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid var(--amarelo);
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            color: var(--amarelo);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .tip {
+            background-color: rgba(255, 214, 0, 0.1);
+            border-left: 4px solid var(--amarelo);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning {
+            background-color: rgba(211, 47, 47, 0.1);
+            border-left: 4px solid var(--vermelho);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .success {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--verde);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .link {
+            color: var(--amarelo);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .link:hover {
+            text-decoration: underline;
+        }
+        
+        .button {
+            display: inline-block;
+            background-color: var(--vermelho);
+            color: var(--branco);
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .button:hover {
+            background-color: #B71C1C;
+            transform: translateY(-2px);
+        }
+        
+        .button i {
+            margin-right: 8px;
+        }
+        
+        .button-secondary {
+            background-color: var(--azul);
+        }
+        
+        .button-secondary:hover {
+            background-color: #0b7dda;
+        }
+        
+        @media (max-width: 768px) {
+            .step-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                <h1>Como Ativar GitHub Pages</h1>
+            </div>
+            <p class="subtitle">Guia passo a passo para hospedar seu cardápio online</p>
+            <div class="header-border"></div>
+        </header>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Criar uma conta no GitHub</h2>
+            </div>
+            <div class="step-content">
+                <div class="step-text">
+                    <p>Se você ainda não tem uma conta no GitHub, precisa criar uma:</p>
+                    <ol>
+                        <li>Acesse <a href="https://github.com/" target="_blank" class="link">github.com</a></li>
+                        <li>Clique em "Sign up" no canto superior direito</li>
+                        <li>Preencha suas informações (email, nome de usuário, senha)</li>
+                        <li>Verifique seu endereço de email</li>
+                    </ol>
+                    
+                    <div class="tip">
+                        <i class="fas fa-lightbulb"></i> Escolha um nome de usuário profissional, pois ele fará parte do URL do seu cardápio.
+                    </div>
+                    
+                    <a href="https://github.com/signup" target="_blank" class="button">
+                        <i class="fas fa-user-plus"></i> Criar conta no GitHub
+                    </a>
+                </div>
+                <div class="step-image">
+                    <div class="step-image-placeholder">
+                        Imagem: Página de registro do GitHub
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Criar um novo repositório</h2>
+            </div>
+            <div class="step-content">
+                <div class="step-text">
+                    <p>Após fazer login, crie um novo repositório:</p>
+                    <ol>
+                        <li>Clique no ícone "+" no canto superior direito</li>
+                        <li>Selecione "New repository"</li>
+                        <li>Digite um nome para o repositório (ex: cardapio-espetinhos)</li>
+                        <li>Marque a opção "Public"</li>
+                        <li>Marque a opção "Add a README file"</li>
+                        <li>Clique em "Create repository"</li>
+                    </ol>
+                    
+                    <div class="code-block">
+                        <code>Nome do repositório: cardapio-espetinhos</code>
+                    </div>
+                    
+                    <div class="warning">
+                        <i class="fas fa-exclamation-triangle"></i> O nome do repositório fará parte do URL final, então evite espaços e caracteres especiais.
+                    </div>
+                </div>
+                <div class="step-image">
+                    <div class="step-image-placeholder">
+                        Imagem: Página de criação de repositório
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Fazer upload do arquivo HTML</h2>
+            </div>
+            <div class="step-content">
+                <div class="step-text">
+                    <p>Agora você precisa enviar seu arquivo HTML para o repositório:</p>
+                    <ol>
+                        <li>No seu repositório, clique no botão "Add file"</li>
+                        <li>Selecione "Upload files"</li>
+                        <li>Arraste o arquivo HTML do seu cardápio para a área indicada</li>
+                        <li>Role para baixo e clique em "Commit changes"</li>
+                    </ol>
+                    
+                    <div class="tip">
+                        <i class="fas fa-lightbulb"></i> Renomeie o arquivo para <code>index.html</code> para que seja a página inicial automaticamente.
+                    </div>
+                    
+                    <div class="warning">
+                        <i class="fas fa-exclamation-triangle"></i> Certifique-se de que o arquivo tem extensão .html (não .htm ou outra extensão).
+                    </div>
+                </div>
+                <div class="step-image">
+                    <div class="step-image-placeholder">
+                        Imagem: Interface de upload de arquivos
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Ativar o GitHub Pages</h2>
+            </div>
+            <div class="step-content">
+                <div class="step-text">
+                    <p>Agora vamos ativar o GitHub Pages:</p>
+                    <ol>
+                        <li>No seu repositório, clique na aba "Settings"</li>
+                        <li>No menu lateral, clique em "Pages"</li>
+                        <li>Em "Branch", selecione "main"</li>
+                        <li>Clique no botão "Save"</li>
+                        <li>Aguarde alguns minutos até aparecer a mensagem de sucesso</li>
+                    </ol>
+                    
+                    <div class="success">
+                        <i class="fas fa-check-circle"></i> Quando estiver pronto, aparecerá uma mensagem com o link do seu site: <code>https://seuusuario.github.io/nome-do-repositorio</code>
+                    </div>
+                    
+                    <div class="tip">
+                        <i class="fas fa-lightbulb"></i> Pode levar alguns minutos para o site ficar disponível após a ativação.
+                    </div>
+                </div>
+                <div class="step-image">
+                    <div class="step-image-placeholder">
+                        Imagem: Configurações do GitHub Pages
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Acessar seu cardápio online</h2>
+            </div>
+            <div class="step-content">
+                <div class="step-text">
+                    <p>Pronto! Seu cardápio agora está online:</p>
+                    <ol>
+                        <li>Volte para a aba "Settings" do seu repositório</li>
+                        <li>Clique em "Pages" no menu lateral</li>
+                        <li>Copie o URL que aparece no topo da seção</li>
+                        <li>Abra uma nova aba do navegador e cole o URL</li>
+                        <li>Seu cardápio deve aparecer!</li>
+                    </ol>
+                    
+                    <div class="code-block">
+                        <code>https://seuusuario.github.io/nome-do-repositorio</code>
+                    </div>
+                    
+                    <div class="tip">
+                        <i class="fas fa-lightbulb"></i> Este é o link que você deve compartilhar com seus clientes e usar para gerar o QR Code!
+                    </div>
+                    
+                    <div class="warning">
+                        <i class="fas fa-exclamation-triangle"></i> Se você vir uma página 404, aguarde mais alguns minutos e tente novamente. Às vezes leva um tempo para ficar disponível.
+                    </div>
+                </div>
+                <div class="step-image">
+                    <div class="step-image-placeholder">
+                        Imagem: Exemplo de site publicado
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Fazer atualizações no cardápio</h2>
+            </div>
+            <div class="step-content">
+                <div class="step-text">
+                    <p>Quando quiser atualizar seu cardápio:</p>
+                    <ol>
+                        <li>Edite o arquivo HTML no seu computador</li>
+                        <li>Volte ao repositório no GitHub</li>
+                        <li>Clique no arquivo <code>index.html</code></li>
+                        <li>Clique no ícone de lápis (editar)</li>
+                        <li>Cole o novo código HTML</li>
+                        <li>Role para baixo e clique em "Commit changes"</li>
+                    </ol>
+                    
+                    <div class="tip">
+                        <i class="fas fa-lightbulb"></i> As alterações ficarão disponíveis online em poucos minutos após o commit.
+                    </div>
+                    
+                    <div class="success">
+                        <i class="fas fa-check-circle"></i> Pronto! Seu cardápio está atualizado e disponível para todos.
+                    </div>
+                    
+                    <a href="https://github.com/" target="_blank" class="button button-secondary">
+                        <i class="fab fa-github"></i> Acessar GitHub
+                    </a>
+                </div>
+                <div class="step-image">
+                    <div class="step-image-placeholder">
+                        Imagem: Editando arquivo no GitHub
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
